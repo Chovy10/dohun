@@ -3,424 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>신도훈 — 게임 QA 엔지니어</title>
-<meta name="description" content="게임을 직접 만들어 본 QA 엔지니어 신도훈의 포트폴리오. 수업 프로젝트 콘솔 게임 제작·QA, 버그 리포트/결함 관리, Unity 게임 개발 경험.">
-<meta property="og:title" content="신도훈 — 게임 QA 엔지니어">
-<meta property="og:description" content="콘솔 게임 QA, 버그 리포트/결함 관리, Unity 게임 개발 경험을 정리한 포트폴리오.">
-<meta property="og:type" content="website">
+<title>신도훈 | 게임 QA 포트폴리오</title>
+<meta name="description" content="게임 QA 지망생 신도훈의 포트폴리오. QA 프로젝트, 공부 기록, 이벤트 기획, 게임 플레이 이력, 데이터 분석, 게임 분석, 기획서, 직접 만든 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #16181d;
-    --ink-soft: #4b4f57;
-    --line: #e3e4e7;
-    --paper: #ffffff;
-    --paper-alt: #f6f6f4;
-    --accent: #0a7566;      /* mint ink — text / links */
-    --mint: #16b8a0;        /* mint — fills / borders */
-    --mint-wash: #e7f7f3;   /* mint tint background */
-    --pass: #0a7566;        /* pass */
-    --maxw: 1080px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: "IBM Plex Sans KR", system-ui, -apple-system, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: inherit; }
-
-  .wrap {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  .mono {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- header ---------- */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: saturate(180%) blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 16px 28px;
-    max-width: var(--maxw);
-    margin: 0 auto;
-    gap: 16px;
-  }
-  .bar .name { font-weight: 700; letter-spacing: -0.01em; }
-  .bar nav { display: flex; gap: 22px; }
-  .bar nav a {
-    text-decoration: none;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    transition: color .15s;
-  }
-  .bar nav a:hover { color: var(--ink); }
-
-  /* ---------- hero ---------- */
-  .hero {
-    padding: 96px 0 72px;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero .tag {
-    display: inline-block;
-    margin-bottom: 26px;
-    padding: 5px 12px;
-    background: var(--mint-wash);
-    border: 1px solid var(--mint);
-    border-radius: 5px;
-    color: var(--accent);
-  }
-  .hero h1 {
-    font-size: clamp(1.9rem, 4.6vw, 3.1rem);
-    font-weight: 700;
-    line-height: 1.32;
-    letter-spacing: -0.02em;
-    max-width: 20ch;
-  }
-  .hero h1 em {
-    font-style: normal;
-    color: var(--accent);
-  }
-  .hero .facts {
-    margin-top: 40px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .hero .fact {
-    padding: 16px 18px;
-    background: var(--paper-alt);
-    border-left: 3px solid var(--mint);
-    border-radius: 4px;
-  }
-  .hero .fact .mono { font-size: 0.7rem; color: var(--accent); }
-  .hero .fact b { display: block; margin-top: 6px; font-size: 1.05rem; line-height: 1.4; }
-  .hero .fact span { display: block; margin-top: 2px; font-size: 0.85rem; color: var(--ink-soft); }
-  .hero .meta {
-    margin-top: 40px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 34px;
-    align-items: center;
-  }
-  .hero .meta .email {
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 1px;
-  }
-
-  /* ---------- section frame ---------- */
-  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 40px;
-  }
-  .sec-head h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .sec-head .mono { color: var(--accent); }
-
-  /* ---------- about ---------- */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 48px;
-  }
-  .overview { display: grid; grid-template-columns: 96px 1fr; gap: 14px 20px; }
-  .overview dt { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--accent); padding-top: 2px; }
-  .overview dd { color: var(--ink-soft); }
-  .overview dd strong { color: var(--ink); font-weight: 600; }
-  .edu {
-    border-left: 2px solid var(--mint);
-    padding: 4px 0 4px 18px;
-  }
-  .edu + .edu { margin-top: 22px; }
-  .edu .when { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-soft); }
-  .edu .what { font-weight: 600; margin-top: 4px; }
-  .edu .where { color: var(--ink-soft); font-size: 0.95rem; }
-
-  /* ---------- QA feature card ---------- */
-  .report {
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--mint);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--paper);
-  }
-  .report .rhead {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 22px;
-    background: var(--paper-alt);
-    border-bottom: 1px solid var(--line);
-  }
-  .report .rhead .id { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--ink-soft); }
-  .status {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    padding: 3px 9px;
-    border-radius: 4px;
-    border: 1px solid currentColor;
-  }
-  .status.open { color: var(--accent); }
-  .status.done { color: var(--pass); }
-  .report .rbody { padding: 26px 22px 30px; }
-  .report h3 { font-size: 1.15rem; font-weight: 700; }
-  .report .rmeta {
-    margin-top: 16px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    border-top: 1px dashed var(--line);
-    border-bottom: 1px dashed var(--line);
-    padding: 16px 0;
-  }
-  .report .rmeta dt { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-  .report .rmeta dd { margin-top: 4px; font-size: 0.95rem; font-weight: 500; }
-  .report ul { margin-top: 18px; padding-left: 18px; color: var(--ink-soft); }
-  .report ul li { margin-bottom: 6px; }
-
-  /* ---------- projects timeline ---------- */
-  .timeline { display: flex; flex-direction: column; }
-  .proj {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 28px;
-    padding: 26px 0;
-    border-top: 1px solid var(--line);
-  }
-  .proj:last-child { border-bottom: 1px solid var(--line); }
-  .proj .period { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-soft); padding-top: 3px; }
-  .proj h3 { font-size: 1.12rem; font-weight: 700; }
-  .proj .role { margin-top: 6px; color: var(--ink-soft); font-size: 0.95rem; }
-  .proj .note { margin-top: 12px; color: var(--ink-soft); }
-  .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    padding: 4px 10px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    color: var(--ink-soft);
-  }
-  .chip.live { color: var(--pass); border-color: var(--pass); }
-
-  /* ---------- work tabs ---------- */
-  .tabs {
-    display: flex;
-    gap: 6px;
-    box-shadow: inset 0 -1px 0 var(--line);
-    margin-bottom: 36px;
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
-  .tab {
-    appearance: none;
-    background: none;
-    border: none;
-    border-bottom: 3px solid transparent;
-    padding: 12px 18px;
-    font: inherit;
-    font-weight: 600;
-    color: var(--ink-soft);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color .15s, border-color .15s;
-  }
-  .tab .mono { margin-right: 8px; font-size: 0.7rem; }
-  .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--mint); }
-  .tab[aria-selected="true"] .mono { color: var(--accent); }
-  .tab:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
-
-  .panel[hidden] { display: none; }
-  .panel { animation: fade .2s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-  .panel-intro { color: var(--ink-soft); max-width: 62ch; }
-  .panel-intro strong { color: var(--ink); }
-  .stats { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .stat {
-    padding: 14px 20px;
-    background: var(--paper-alt);
-    border-left: 3px solid var(--mint);
-    border-radius: 4px;
-  }
-  .stat b { display: block; font-size: 1.4rem; line-height: 1.3; }
-  .stat span { font-size: 0.85rem; color: var(--ink-soft); }
-
-  .doc h3 {
-    margin-top: 44px;
-    font-size: 1.12rem;
-    font-weight: 700;
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-  .doc h3 .mono { color: var(--accent); font-size: 0.72rem; }
-  .doc h4 { margin-top: 24px; font-size: 1rem; font-weight: 600; }
-  .doc p, .doc li { color: var(--ink-soft); }
-  .doc p { margin-top: 12px; }
-  .doc ul, .doc ol { margin-top: 12px; padding-left: 20px; }
-  .doc li { margin-bottom: 6px; }
-  .doc li ul { margin-top: 6px; }
-  .doc strong { color: var(--ink); font-weight: 600; }
-  .doc code {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.82rem;
-    background: var(--mint-wash);
-    color: var(--accent);
-    padding: 1px 6px;
-    border-radius: 3px;
-  }
-
-  .tbl-wrap { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
-  .tbl-wrap table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-  .tbl-wrap th {
-    text-align: left;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    font-weight: 500;
-    color: var(--ink-soft);
-    background: var(--paper-alt);
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-  }
-  .tbl-wrap td { padding: 11px 14px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
-  .tbl-wrap tr:first-child td { border-top: none; }
-  .tbl-wrap td.k { color: var(--ink); font-weight: 600; white-space: nowrap; }
-  .tbl-wrap td.c { text-align: center; white-space: nowrap; font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; }
-  .tbl-wrap td.d { white-space: nowrap; font-family: "IBM Plex Mono", monospace; font-size: 0.84rem; }
-  .tbl-wrap tr.total td { background: var(--mint-wash); color: var(--ink); font-weight: 700; }
-  .play-table td:nth-child(3), .play-table td:nth-child(4), .play-table td:nth-child(5) { min-width: 230px; }
-  .play-table .badge { margin-top: 6px; }
-  .badge { display: inline-block; font-size: 0.78rem; color: var(--accent); background: var(--mint-wash); padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
-
-  .doc-cover {
-    padding: 26px 24px;
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--mint);
-    border-radius: 6px;
-    background: var(--paper-alt);
-  }
-  .doc-cover h3 { margin-top: 6px; font-size: 1.35rem; }
-  .doc-cover .sub { margin-top: 4px; color: var(--accent); font-weight: 500; }
-  .doc-cover .mono { font-size: 0.72rem; }
-  .note-small { margin-top: 10px; font-size: 0.85rem; }
-
-  /* ---------- contact ---------- */
-  .contact { border-bottom: none; }
-  .contact .big {
-    font-size: clamp(1.4rem, 3.4vw, 2.1rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.4;
-  }
-  .contact .big .email { border-bottom: 3px solid var(--mint); }
-
-  footer {
-    padding: 28px 0 48px;
-    color: var(--ink-soft);
-    font-size: 0.82rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  /* ---------- analysis pager ---------- */
-  .fun-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-  .fun-btn {
-    appearance: none;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--paper);
-    color: var(--ink);
-    font: inherit;
-    font-size: 1.4rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color .15s, color .15s;
-  }
-  .fun-btn:hover { border-color: var(--mint); color: var(--accent); }
-  .fun-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
-  .fun-count { color: var(--ink-soft); }
-  .fun-slide[hidden] { display: none; }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 720px) {
-    .bar nav a:not(.page-link) { display: none; }
-    .bar nav a.page-link { padding: 10px 0; }
-    .hero { padding: 64px 0 48px; }
-    .hero .facts { grid-template-columns: 1fr 1fr; }
-    .about-grid { grid-template-columns: 1fr; gap: 32px; }
-    .overview { grid-template-columns: 1fr; gap: 2px; }
-    .overview dd { margin-bottom: 12px; }
-    .report .rmeta { grid-template-columns: 1fr 1fr; }
-    .proj { grid-template-columns: 1fr; gap: 8px; }
-    .proj .period { padding-top: 0; }
-    .tab { padding: 12px 12px; }
-  }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header>
   <div class="bar">
-    <span class="name">신도훈</span>
-    <nav>
-      <a href="#qa">QA 경험</a>
-      <a href="#about">소개</a>
-      <a href="#projects">개발 프로젝트</a>
-      <a href="#work">분석 · 기획</a>
-      <a href="#contact">연락처</a>
-      <a href="study.html">study</a>
-      <a href="gamePlay.html">gamePlay</a>
-      <a class="page-link" href="bukangi-multicount.html">기획서</a>
-      <a class="page-link" href="game-job-levelcheck.html">게임회사 사이트</a>
+    <a class="name" href="index.html">신도훈</a>
+    <nav aria-label="포트폴리오 메뉴">
+      <a href="study.html">공부</a>
+      <a href="event.html">이벤트 기획</a>
+      <a href="gamePlay.html">게임 플레이</a>
+      <a href="data.html">데이터 분석</a>
+      <a href="analysis.html">게임 분석</a>
+      <a href="bukangi-multicount.html">기획서</a>
+      <a href="forge/index.html">게임</a>
     </nav>
   </div>
 </header>
@@ -428,33 +30,27 @@
 <main>
   <section class="hero" id="top">
     <div class="wrap">
-      <span class="tag mono">Game QA Engineer</span>
-      <h1>게임을 직접 만들어 본 <em>게임 QA 엔지니어</em>, 신도훈입니다.</h1>
-      <div class="facts">
-        <div class="fact">
-          <span class="mono">QA</span>
-          <b>콘솔 게임 제작 · QA</b>
-          <span>2024.03 – 07 · 수업 프로젝트 버그 리포트</span>
-        </div>
-        <div class="fact">
-          <span class="mono">Dev</span>
-          <b>Unity 프로젝트 3건</b>
-          <span>기믹 구현 · 2D 게임 개발 중</span>
-        </div>
-        <div class="fact">
-          <span class="mono">Analysis</span>
-          <b>매출 상위 게임 14종</b>
-          <span>직접 플레이 39시간 · BM 분석</span>
-        </div>
-        <div class="fact">
-          <span class="mono">Edu</span>
-          <b>유한대학교</b>
-          <span>게임콘텐츠전공 재학</span>
-        </div>
-      </div>
-      <div class="meta">
-        <span class="mono">2021 – 현재 · 유한대학교</span>
-        <span class="email">sudaengipyochang@gmail.com</span>
+      <span class="kicker">유한대학교 게임콘텐츠전공</span>
+      <h1>게임 QA 지망생<br>신도훈 포트폴리오</h1>
+
+      <div class="profile">
+        <dl class="profile-info">
+          <div><dt>이름</dt><dd>신도훈</dd></div>
+          <div><dt>희망 직무</dt><dd>게임 QA (콘솔 · 모바일)</dd></div>
+          <div><dt>학력</dt><dd>유한대학교 게임콘텐츠전공 (전문학사, 2021.03 ~ 현재)<br>작전고등학교 졸업 (2018.03 ~ 2020.12)</dd></div>
+          <div><dt>경험</dt><dd>콘솔 게임 QA 프로젝트 1건 · Unity 게임 개발 3건</dd></div>
+          <div><dt>사용 기술</dt><dd>Unity, 콘솔</dd></div>
+          <div><dt>이메일</dt><dd><a href="mailto:sudaengipyochang@gmail.com">sudaengipyochang@gmail.com</a></dd></div>
+        </dl>
+
+        <ul class="profile-stats">
+          <li><b>1건</b><span>QA 프로젝트</span></li>
+          <li><b>14종</b><span>매출 상위 게임 39시간 플레이</span></li>
+          <li><b>4종</b><span>게임 분석</span></li>
+          <li><b>80종</b><span>매출 순위 데이터 분석</span></li>
+          <li><b>2건</b><span>기획서 (이벤트 · 상품)</span></li>
+          <li><b>2종</b><span>직접 만든 게임</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -462,558 +58,132 @@
   <section id="qa">
     <div class="wrap">
       <div class="sec-head">
-        <span class="mono">01</span>
-        <h2>QA 경험</h2>
+        <span class="num">01</span>
+        <h2>QA 프로젝트</h2>
       </div>
-      <div class="report">
-        <div class="rhead">
-          <span class="id">CASE&nbsp;/&nbsp;2024-CONSOLE-QA</span>
-          <span class="status done">RESOLVED</span>
+      <div class="qa-card">
+        <div class="qa-head">
+          <h3>「행복한 군생활」 콘솔 게임 제작과 QA</h3>
+          <span>유한대학교 수업 프로젝트 · 4인 팀</span>
         </div>
-        <div class="rbody">
-          <h3>콘솔 게임 제작 및 QA (학교 수업 프로젝트)</h3>
-          <dl class="rmeta">
-            <div>
-              <dt>기간</dt>
-              <dd>2024.03 – 2024.07</dd>
-            </div>
-            <div>
-              <dt>구분</dt>
-              <dd>수업 프로젝트 · 버그 리포트 / 결함 관리</dd>
-            </div>
-            <div>
-              <dt>역할</dt>
-              <dd>게임 제작, QA 및 오류 수정</dd>
-            </div>
-          </dl>
-          <ul>
-            <li>유한대학교 수업에서 콘솔 게임을 직접 만들고, 완성한 게임을 플레이 테스트해 결함을 찾음</li>
-            <li>발견한 버그의 재현 절차와 발생 조건을 정리하고, 직접 수정한 뒤 해결 여부를 다시 확인</li>
-            <li>만든 사람이 곧 테스터가 되어 구현과 검증을 모두 경험</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="mono">02</span>
-        <h2>소개</h2>
-      </div>
-      <div class="about-grid">
-        <dl class="overview">
-          <dt>희망 직무</dt>
-          <dd><strong>게임 QA 엔지니어</strong> · 콘솔 / 모바일 게임</dd>
-          <dt>QA 경험</dt>
-          <dd>수업에서 만든 콘솔 게임을 직접 테스트해 버그를 찾고, 재현 절차 정리 후 수정·확인</dd>
-          <dt>개발 경험</dt>
-          <dd>Unity 게임 개발 3건 · 게임 기믹 기능 구현, 2D 게임 개발 진행 중</dd>
-          <dt>분석 · 기획</dt>
-          <dd>매출 상위 모바일 게임 14종 플레이 분석, 이벤트 기획서, 재미요소 분석</dd>
-          <dt>강점</dt>
-          <dd>직접 만들어 본 경험으로 <strong>기믹이 깨지는 지점</strong>을 짚고, 재현 경로가 분명한 리포트를 씀</dd>
+        <dl class="qa-meta">
+          <div><dt>기간</dt><dd>2024.03 ~ 2024.07</dd></div>
+          <div><dt>인원</dt><dd>4명</dd></div>
+          <div><dt>구분</dt><dd>버그 리포트 · 결함 관리</dd></div>
+          <div><dt>역할</dt><dd>QA, 오류 수정</dd></div>
+          <div><dt>환경</dt><dd>콘솔</dd></div>
         </dl>
-        <div>
-          <div class="edu">
-            <div class="when">2021.03 – 현재</div>
-            <div class="what">유한대학교</div>
-            <div class="where">게임콘텐츠전공 (전문학사) · 재학</div>
-          </div>
-          <div class="edu">
-            <div class="when">2018.03 – 2020.12</div>
-            <div class="what">작전고등학교</div>
-            <div class="where">졸업</div>
-          </div>
-        </div>
+        <h4>한 일</h4>
+        <ul>
+          <li>군생활을 컨셉으로 계급장을 강화하는 콘솔 게임 「행복한 군생활」을 4명이 함께 만들었습니다.</li>
+          <li>완성한 게임을 플레이하며 결함을 찾았습니다.</li>
+          <li>버그마다 재현 절차와 발생 조건을 정리해 제보했습니다.</li>
+          <li>제보한 버그를 직접 고친 뒤 같은 절차로 다시 확인했습니다.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="projects">
+  <section id="works">
     <div class="wrap">
       <div class="sec-head">
-        <span class="mono">03</span>
+        <span class="num">02</span>
+        <h2>포트폴리오</h2>
+      </div>
+      <ol class="works">
+        <li><a href="study.html">
+          <span class="num">01</span><span class="cat">공부</span>
+          <span class="ttl-box"><span class="ttl">『게임회사 이야기』 공부 기록</span><span class="desc">책을 목차 순서대로 읽고, 읽은 날짜와 시간을 기록했습니다.</span></span>
+          <span class="go">보기</span>
+        </a></li>
+        <li><a href="event.html">
+          <span class="num">02</span><span class="cat">이벤트 기획</span>
+          <span class="ttl-box"><span class="ttl">메이플랜드 「겨울에 그시절 추억」</span><span class="desc">트렌드 코리아 2026의 '근본이즘'을 바탕으로 만든 인게임 이벤트입니다.</span></span>
+          <span class="go">보기</span>
+        </a></li>
+        <li><a href="gamePlay.html">
+          <span class="num">03</span><span class="cat">게임 플레이</span>
+          <span class="ttl-box"><span class="ttl">매출 상위 게임 14종 플레이 이력</span><span class="desc">게임마다 어떤 게임인지, 왜 많이 하는지, 어떻게 돈을 버는지 정리했습니다.</span></span>
+          <span class="go">보기</span>
+        </a></li>
+        <li><a href="data.html">
+          <span class="num">04</span><span class="cat">데이터 분석</span>
+          <span class="ttl-box"><span class="ttl">모바일인덱스 매출 순위 분석</span><span class="desc">세 시점의 매출 순위 6개를 직접 정리하고, 그 자료로 지금 시작하기 좋은 게임을 골랐습니다.</span></span>
+          <span class="go">보기</span>
+        </a></li>
+        <li><a href="analysis.html">
+          <span class="num">05</span><span class="cat">게임 분석</span>
+          <span class="ttl-box"><span class="ttl">트릭컬 리바이브 외 3종</span><span class="desc">트릭컬 리바이브, 도깨비의 세계, 승리의 여신: 니케, 소드 X 스태프: 화산귀환 콜라보</span></span>
+          <span class="go">보기</span>
+        </a></li>
+        <li><a href="bukangi-multicount.html">
+          <span class="num">06</span><span class="cat">기획서</span>
+          <span class="ttl-box"><span class="ttl">Dusty Shark 멀티카운트</span><span class="desc">서든어택 흑상어 스킨 무기 5종을 판매하는 멀티카운트 상품 기획서입니다.</span></span>
+          <span class="go">보기</span>
+        </a></li>
+        <li><a href="forge/index.html">
+          <span class="num">07</span><span class="cat">게임</span>
+          <span class="ttl-box"><span class="ttl">표창 단조</span><span class="desc">쇠를 두드려 표창을 만들고, 그 표창으로 싸우는 강화 디펜스 게임입니다.</span></span>
+          <span class="go">보기</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects" class="last">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03</span>
         <h2>개발 프로젝트</h2>
       </div>
-      <div class="timeline">
-
+      <div>
         <article class="proj">
-          <div class="period">2026.09 – 현재</div>
+          <div class="period">2026.09 ~ 2026.11.16</div>
           <div>
-            <h3>Unity 2D 게임 개발</h3>
-            <div class="role">기능 개발 · 게임 개발</div>
-            <p class="note">Unity로 2D 게임을 개발 중입니다.</p>
-            <div class="chips">
-              <span class="chip">Unity</span>
-              <span class="chip">2D</span>
-              <span class="chip live">진행 중</span>
-            </div>
+            <h3><a class="proj-link" href="bubblepop.html">Bubble Pop! (Unity 2D 리듬게임)</a></h3>
+            <div class="role">개인 프로젝트 · 게임엔진응용 PBL · 기획, 개발, 작곡, 테스트 전부 담당</div>
+            <ul>
+              <li>물총으로 버블을 터뜨리는 리듬게임. 5곡, 난이도 3단계, 배경 15종, 업적 12개</li>
+              <li>직접 테스트하며 판정 싱크, 난이도 간격, 렉 등 문제 7가지를 찾아 고침</li>
+              <li>렉 원인이 배경임을 찾아 한 프레임 처리 시간을 8.9ms에서 1.5ms로 줄임</li>
+            </ul>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">2D</span><span class="chip">리듬게임</span><span class="chip">완료</span></div>
           </div>
         </article>
-
         <article class="proj">
-          <div class="period">2024.03 – 2024.07</div>
+          <div class="period">2024.03 ~ 2024.07</div>
           <div>
-            <h3>Unity 게임 개발</h3>
-            <div class="role">기능 개발 · 게임 개발</div>
-            <p class="note">게임 기믹을 추가하는 기능 개발을 담당했습니다.</p>
-            <div class="chips">
-              <span class="chip">Unity</span>
-              <span class="chip">기믹 구현</span>
-            </div>
+            <h3>공 튀기는 게임 (Unity)</h3>
+            <div class="role">4인 팀 프로젝트 · 기능 개발 · 게임 기믹과 기능 시스템 구현 담당</div>
+            <ul>
+              <li>공이 튀는 게임에 들어가는 게임 기믹을 만들었습니다.</li>
+              <li>기믹이 동작하도록 받쳐 주는 기능 시스템을 구현했습니다.</li>
+            </ul>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">기믹 구현</span><span class="chip">시스템 구현</span></div>
           </div>
         </article>
-
         <article class="proj">
-          <div class="period">2021.09 – 2021.11</div>
+          <div class="period">2021.09 ~ 2021.11</div>
           <div>
-            <h3>Unity 게임 개발</h3>
-            <div class="role">코딩</div>
-            <p class="note">Unity로 게임을 개발했습니다.</p>
-            <div class="chips">
-              <span class="chip">Unity</span>
-            </div>
+            <h3>'세상에서 가장 어려운 게임' 컨셉 게임 (Unity)</h3>
+            <div class="role">4인 팀 프로젝트 · 코딩 담당</div>
+            <ul>
+              <li>'세상에서 가장 어려운 게임'의 컨셉을 주제로 삼아 게임을 코딩했습니다.</li>
+            </ul>
+            <div class="chips"><span class="chip">Unity</span><span class="chip">코딩</span></div>
           </div>
         </article>
-
       </div>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="mono">04</span>
-        <h2>게임 분석 · 기획</h2>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="게임 분석 · 기획 문서">
-        <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="true"><span class="mono">A</span>게임 플레이 이력</button>
-        <button class="tab" role="tab" id="tab-event" aria-controls="panel-event" aria-selected="false" tabindex="-1"><span class="mono">B</span>이벤트 기획서</button>
-        <button class="tab" role="tab" id="tab-fun" aria-controls="panel-fun" aria-selected="false" tabindex="-1"><span class="mono">C</span>재미요소 분석</button>
-      </div>
-
-      <!-- ===== A. 게임 플레이 이력 ===== -->
-      <div class="panel doc" role="tabpanel" id="panel-play" aria-labelledby="tab-play">
-        <p class="panel-intro">
-          모바일 매출 순위 상위권 게임을 매일 하나씩 직접 플레이하고, 게임마다 <strong>어떤 게임인지</strong>,
-          <strong>왜 사람들이 많이 하는지</strong>, <strong>어떻게 돈을 버는지</strong>를 정리했습니다.
-        </p>
-        <div class="stats">
-          <div class="stat"><b>14일</b><span>9/10 – 9/23</span></div>
-          <div class="stat"><b>14종</b><span>플레이한 게임</span></div>
-          <div class="stat"><b>39시간</b><span>총 플레이 (하루 1–5시간)</span></div>
-        </div>
-
-        <h3><span class="mono">01</span>게임별 분석</h3>
-        <div class="tbl-wrap">
-          <table class="play-table">
-            <thead>
-              <tr><th>날짜</th><th>게임</th><th>어떤 게임인가</th><th>왜 많이 하는가</th><th>어떻게 돈을 버는가</th><th>시간</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="d">9/10</td><td class="k">제우스: 오만의 신</td><td>컴투스·에이버튼의 그리스 신화 MMORPG. 언리얼 엔진5, PC·모바일 크로스플레이</td><td>상위 유저 위주 경쟁을 줄인 '모두를 위한 MMORPG'. AI 모드로 켜 두지 않아도 성장하고, 채집·제작·거래 같은 경제 활동도 있음</td><td>확률형 뽑기, 성장 패키지, 시즌 패스 등 국내 MMORPG의 일반적인 BM</td><td class="c">4h</td></tr>
-              <tr><td class="d">9/11</td><td class="k">리니지M</td><td>엔씨소프트가 PC 리니지를 모바일로 옮긴 MMORPG (2017~)</td><td>원작 세대의 향수, 혈맹 단위 공성전과 서버 내 권력 경쟁, 거래로 생기는 아이템의 자산 가치</td><td>변신·마법인형 확률형 뽑기, 장비 강화 재료, 고액 패키지. 상위 고과금 유저 비중이 큰 구조</td><td class="c">2h</td></tr>
-              <tr><td class="d">9/12</td><td class="k">SOL: enchant</td><td>넷마블 퍼블리싱, 알트나인 개발의 '전지적 MMORPG' (2026.06 출시)</td><td>상위 랭커가 서버 일부를 관리하는 '신권' 시스템으로 "신이 된다"는 경쟁 목표가 분명함. 리니지M 개발진 출신, 스트리머 전용 월드 운영</td><td>확률형 상품과 성장 패키지 중심. 출시 당일 앱스토어 매출 1위</td><td class="c">1h</td></tr>
-              <tr><td class="d">9/13</td><td class="k">WOS: 화이트아웃 서바이벌</td><td>Century Games의 빙하기 생존 도시 건설 전략(SLG)</td><td>짧게 자주 접속하는 건설·연구 루프, 영웅 수집, 연맹 협동과 서버 간 전쟁이 주는 소속감</td><td>건설·연구 시간을 줄이는 가속 아이템, 영웅 뽑기, 매일 바뀌는 특가 팩, 월간 카드</td><td class="c">5h</td></tr>
-              <tr><td class="d">9/14</td><td class="k">킹샷: Kingshot</td><td>Century Games의 중세 왕국 SLG. WOS와 같은 구조를 다른 테마로 옮김</td><td>WOS로 검증된 성장 루프에 더 가벼운 초반 진입, 연맹 단위 협동과 경쟁</td><td>WOS와 동일하게 가속 아이템·영웅 뽑기·패키지 판매</td><td class="c">2h</td></tr>
-              <tr><td class="d">9/15</td><td class="k">오딘: 발할라 라이징</td><td>라이온하트 개발, 카카오게임즈 서비스의 북유럽 신화 오픈월드 MMORPG (2021~)</td><td>모바일에서 보기 드문 고퀄리티 그래픽과 끊김 없는 오픈월드 탐험, 대규모 분쟁·공성 콘텐츠</td><td>탈것·변신·펫 확률형 뽑기, 장비 강화, 시즌 패스</td><td class="c">3h</td></tr>
-              <tr><td class="d">9/16</td><td class="k">메이플 키우기</td><td>넥슨의 메이플스토리 IP 방치형 RPG</td><td>익숙한 메이플 캐릭터·몬스터, 자동 전투라 부담 없이 켜 두기만 해도 성장, 전직·스킬로 이어지는 원작 성장감</td><td>장비·동료 뽑기, 성장 패스, 광고 제거·편의 상품, 한정 패키지</td><td class="c">1h</td></tr>
-              <tr><td class="d">9/17</td><td class="k">이클립스: 더 어웨이크닝<br><span class="badge">Google · App Store 공동 1위</span></td><td>엔픽셀 개발, 스마일게이트 퍼블리싱의 PC·모바일 MMORPG (2026.09 출시)</td><td>장시간 접속과 반복 사냥 부담을 덜어낸 'MMOLite'. 접속하지 않아도 재화가 쌓이는 성소, 최대 24시간 AI 자동 플레이</td><td>확률형 소환이 있지만 확률을 높이고 여러 번 뽑으면 확정 획득을 주는 방식으로 과금 피로를 줄임</td><td class="c">5h</td></tr>
-              <tr><td class="d">9/18</td><td class="k">로블록스 (Roblox)</td><td>유저가 직접 만든 게임('체험')을 모아 둔 UGC 플랫폼</td><td>무료로 수많은 장르를 즐길 수 있고, 친구와 함께하는 놀이터 역할, 직접 만들고 공유할 수 있음</td><td>가상 화폐 Robux 판매(아바타 아이템·게임 패스), Premium 구독. 수익 일부를 제작자에게 배분</td><td class="c">2h</td></tr>
-              <tr><td class="d">9/19</td><td class="k">가십하버: 합성 &amp; 스토리 게임</td><td>Microfun의 합성(머지) 퍼즐 + 드라마 스토리 캐주얼 게임</td><td>같은 아이템을 합치는 단순한 손맛, 마을을 복구하며 이어지는 연속극 같은 스토리</td><td>에너지·보석 판매, 시즌 패스, 한정 이벤트 패키지</td><td class="c">1h</td></tr>
-              <tr><td class="d">9/20</td><td class="k">로얄 매치 (Royal Match)</td><td>Dream Games의 매치3 퍼즐 + 성 꾸미기</td><td>1~2분 안에 끝나는 짧은 레벨, 시원한 연출, 강제 광고 없이 쾌적한 플레이, 성을 복원하는 목표</td><td>실패 직전 코인으로 이동 횟수 추가, 부스터·라이프 판매, 로얄 패스</td><td class="c">2h</td></tr>
-              <tr><td class="d">9/21</td><td class="k">운빨존많겜<br><span class="badge">순위 15위 → 11위</span></td><td>111%의 랜덤 유닛 디펜스 (협동·대전)</td><td>운에 따라 판이 뒤집히는 반전과 짧은 판 길이, 친구와 함께하는 협동 모드, 커뮤니티 밈</td><td>유닛·신화 재료 뽑기, 시즌 패스, 광고 시청 보상</td><td class="c">4h</td></tr>
-              <tr><td class="d">9/22</td><td class="k">라스트 워: 서바이벌</td><td>FirstFun의 좀비 서바이벌 SLG</td><td>병력이 불어나는 미니게임 광고로 대량 유입, 실제로는 기지 건설·영웅 육성·연맹전으로 장기 플레이 유도</td><td>가속 아이템, 영웅 뽑기, 단계별 특가 패키지</td><td class="c">3h</td></tr>
-              <tr><td class="d">9/23</td><td class="k">열혈강호: 넥스트</td><td>킹넷의 원작 만화 IP 카툰 렌더링 무협 MMORPG (2026.07 출시)</td><td>원작 만화의 향수, 자유 거래, 정파·사파 세력전과 문파·결연 같은 협동 요소. 사전 등록 100만 명</td><td>확률형 상품, 강화·탈것·펫 등 성장 패키지</td><td class="c">4h</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note-small">수익 구조는 직접 플레이하며 본 상점 구성과 공개된 출시 정보를 기준으로 정리했습니다.</p>
-
-        <h3><span class="mono">02</span>순위 스냅샷 분석</h3>
-
-        <h4>상위권 (1~12위)</h4>
-        <ul>
-          <li><strong>신규 1위 등극:</strong> 이클립스: 더 어웨이크닝(Smilegate)이 양 스토어 모두 1위. 9/3 스냅샷에는 등장하지 않았던 신작</li>
-          <li><strong>양 스토어 공통 톱3:</strong> 이클립스: 더 어웨이크닝 · 제우스: 오만의 신 · 리니지M — 순서까지 동일</li>
-          <li><strong>NEXON:</strong> 구글 6위 메이플 키우기, 앱스토어에는 4위 메이플 키우기·9위 FC Online M·12위 마비노기 모바일까지 3종 진입</li>
-          <li><strong>운빨존많겜(111%):</strong> 구글 11위 → 앱스토어 5위로 앱스토어에서 더 강세</li>
-          <li><strong>Century Games:</strong> WOS·킹샷 두 종 모두 양 스토어 진입 유지 (9/3 스냅샷과 동일한 흐름)</li>
-        </ul>
-
-        <h4>13~24위권</h4>
-        <ul>
-          <li>합성·스토리 장르(테이스티 트레블·씨사이드 익스케이프·Gardenscapes/Homescapes)와 방치형 서바이벌(라스트 워·라스트 Z·라스트 어사일럼)이 다수 포진</li>
-          <li><strong>쿠키런 키우기 - 쿠키런: 크럼블(Devsisters):</strong> 양 스토어 동일하게 19위로 진입</li>
-          <li><strong>협타디: 협동 타워 디펜스(Supermagic):</strong> 구글 17위 · 앱스토어 22위로 양 스토어 진입</li>
-        </ul>
-
-        <h4>25~36위권</h4>
-        <ul>
-          <li>아쿠아랜드: 크레이지 서바이벌(구글 29위·앱스토어 31위), 할리우드 머지(구글 28위·앱스토어 27위), 오딘·SOL: enchant도 순위만 바뀐 채 양 스토어 재등장</li>
-          <li><strong>NC:</strong> 앱스토어에 AION2(32위) 신규 진입, 구글은 리니지W(36위) 진입으로 서로 다른 라인업 노출</li>
-          <li>KRAFTON 배틀그라운드(앱스토어 33위)·JOYCITY 임진왜란: 조선의 반격(앱스토어 29위) 신규 관찰</li>
-        </ul>
-
-        <h4>37~46위권</h4>
-        <ul>
-          <li>합성·타운 시뮬레이션(미스터리 타운·꿈의 마을·꿈의 집)과 방치형 키우기(스톤에이지 키우기·캣 히어로·총잡이 고양이)가 다수, 캐주얼 구작(캔디크러쉬사가·브롤스타즈)도 하위권에서 재등장</li>
-          <li><strong>Netmarble:</strong> 구글 37위 뱀피르, 앱스토어에는 37위 뱀피르 외 40위 스톤에이지 키우기까지 2종 노출</li>
-          <li><strong>Playrix:</strong> 41위 꿈의 마을, 46위 꿈의 집(구글)까지 겹치며 시뮬레이션 라인업 강세 지속</li>
-          <li>앱스토어 38위 "리니지M(12)"는 9/3 스냅샷과 동일하게 동명 앱 구분 표기 (리니지M 자체를 가리킴)</li>
-        </ul>
-
-        <h3><span class="mono">03</span>메모</h3>
-        <ul>
-          <li><strong>양 스토어 공통 톱2:</strong> 리니지M · 제우스: 오만의 신 (구글은 제우스 1위, 앱스토어는 리니지M 1위)</li>
-          <li><strong>Com2uS:</strong> 앱스토어 톱3에 제우스·컴투스프로야구V26 동시 진입</li>
-          <li><strong>Century Games:</strong> 두 스토어 모두에 WOS·킹샷·테이스티 트레블 다수 진입</li>
-          <li><strong>NEXON:</strong> 앱스토어 톱10에 3종(메이플 키우기·FC Online M·FC 모바일), 톱22엔 마비노기 모바일 포함 5종</li>
-          <li><strong>Microfun Limited:</strong> 합성·스토리 장르(가십하버·씨사이드 익스케이프)로 양 스토어 진입</li>
-          <li>앱스토어 17위 "리니지M(12)"는 동명 앱 구분 표기로, 리니지M을 가리킴</li>
-          <li><strong>23~34위권 특징:</strong> 포커/홀덤류(피망 포커·한게임 로얄홀덤), 방치형 키우기(오피스 퀸 키우기), 서바이벌 슈터(라스트 Z·뚜까펫)가 다수</li>
-          <li>앱스토어 24위 배틀그라운드(KRAFTON), 26위 명일방주: 엔드필드 신규 진입 눈에 띔</li>
-          <li><strong>35~45위권:</strong> 서브컬처 RPG(소녀전선2·트릭컬 리바이브·붕괴: 스타레일·에픽세븐·승리의 여신 니케), 매치3 캐주얼(캔디크러쉬사가·Homescapes), 웹젠·스마일게이트·엔씨 구작(뮤 모나크2·에픽세븐·리니지W)이 하위권에 포진</li>
-        </ul>
-      </div>
-
-      <!-- ===== B. 이벤트 기획서 ===== -->
-      <div class="panel doc" role="tabpanel" id="panel-event" aria-labelledby="tab-event" hidden>
-        <div class="doc-cover">
-          <span class="mono">Event Proposal · 2026-09-17</span>
-          <h3>메이플랜드 이벤트 기획서 — 겨울에 그시절 추억</h3>
-          <div class="sub">트렌드 코리아 2026 '근본이즘' 기반</div>
-        </div>
-
-        <h3><span class="mono">01</span>트렌드 선정 배경</h3>
-        <p>『트렌드 코리아 2026』은 2026년 '붉은 말의 해'를 맞아 10대 키워드를 <strong>"HORSE POWER"</strong>로 제시했다. 이 중 이번 이벤트는 <strong>근본이즘</strong>을 채택한다.</p>
-        <ul>
-          <li><strong>정의:</strong> 유행을 좇기보다 본질·기본기로 회귀하려는 소비·문화 흐름. 화려한 신제품보다 '원조'와 '초심'의 가치가 재조명된다.</li>
-          <li><strong>선정 이유:</strong> 넥슨의 메이플스토리 월드 내 클래식 서버 <strong>메이플랜드</strong>는 2003년 빅뱅 업데이트 이전의 초창기 메이플스토리를 지형부터 UI까지 최대한 그대로 재현한 서버로, '원조로 돌아가자'는 근본이즘을 게임으로 가장 직접적으로 구현한 사례다.</li>
-        </ul>
-
-        <h3><span class="mono">02</span>선정 게임: 메이플랜드 (메이플스토리 월드 클래식 서버)</h3>
-        <ul>
-          <li><strong>소개:</strong> 메이플스토리 월드(넥슨의 UGC 플랫폼) 내 서버로, 빅뱅 이전 메이플스토리를 순정 그대로 복원한 것이 특징. 초창기 헤네시스·페리온·개미굴 등 원년 콘텐츠를 그대로 즐길 수 있다.</li>
-          <li><strong>매칭 포인트:</strong> 새로운 콘텐츠 대신 20년 전 원작 그대로의 사냥터·시스템·UI를 재현했다는 점에서, 유행보다 본질로 돌아가자는 근본이즘과 정확히 맞닿아 있다.</li>
-          <li><strong>진행 방식 특징:</strong> 별도의 외부 플랫폼(디스코드 등) 없이, 게임 내 채팅·귓속말 시스템만으로 접수부터 마무리까지 전 과정을 인게임에서 완결한다.</li>
-        </ul>
-
-        <h3><span class="mono">03</span>이벤트 컨셉: 겨울에 그시절 추억</h3>
-        <p>원작 메이플스토리의 크리스마스 이벤트 <strong>"행복한 마을"</strong>과 비슷한 형태로, 눈 내리는 겨울 시즌에 그 시절 추억을 되살리는 컨셉이다. 입장-사냥-교환-꾸미기로 이어지는 원작의 진행 구조를 참고해 이벤트 전용 맵 <strong>'그 시절 마을'</strong>을 만든다.</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>단계</th><th>내용</th></tr></thead>
-            <tbody>
-              <tr><td class="k">① 입장</td><td>헤네시스 사슴상 앞 NPC역 GM <strong>'문지기'</strong>에게 메소를 내면 이벤트 전용 맵 <strong>'그 시절 마을'</strong>로 이동</td></tr>
-              <tr><td class="k">② 사냥</td><td>'그 시절 마을'에서 지정 몬스터를 사냥해 전용 드랍 아이템 획득</td></tr>
-              <tr><td class="k">③ 교환</td><td>획득한 아이템을 NPC역 GM <strong>'교환상인'</strong>에게 전달하면 장비 또는 꾸미기 재료로 교환</td></tr>
-              <tr><td class="k">④ 꾸미기</td><td>꾸미기 재료를 '그 시절 마을' 광장 안내 GM에게 전달하면 즉시 광장에 설치되어 마을이 채워짐</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>참가자가 사냥 → 교환 → 꾸미기를 반복할수록 마을 광장이 점점 채워지는 것을 실시간으로 볼 수 있는 구조다.</p>
-
-        <h3><span class="mono">04</span>이벤트 개요</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>항목</th><th>내용</th></tr></thead>
-            <tbody>
-              <tr><td class="k">이벤트명</td><td>겨울에 그시절 추억</td></tr>
-              <tr><td class="k">목적</td><td>입장료-사냥-교환-꾸미기 구조로 참가자 모두가 함께 마을을 완성해가는 체험 제공</td></tr>
-              <tr><td class="k">대상</td><td>20~30대(메이플스토리 원년 이용 경험층) 및 신규 체험 희망자</td></tr>
-              <tr><td class="k">일시</td><td>토요일 오후 2시~6시 (약 4시간)</td></tr>
-              <tr><td class="k">장소</td><td>헤네시스 사슴상 앞(입장 접수) → 이벤트 전용 맵 '그 시절 마을'(사냥·교환·꾸미기)</td></tr>
-              <tr><td class="k">참여 방법</td><td>사슴상 앞 '문지기' 역 GM에게 메소 입장료 제출 후 '그 시절 마을' 입장, 이후 자유 반복 참여</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3><span class="mono">05</span>진행 방식 및 타임라인 (전 과정 인게임 진행)</h3>
-        <ol>
-          <li><strong>사전 준비 (D-14 ~ D-1)</strong>
-            <ul>
-              <li>메이플랜드 설치·접속 가이드 사전 공지(SNS/커뮤니티)</li>
-              <li>진행 캐릭터(GM역) 3개 생성: 입장 접수용(문지기 역), 아이템 교환용(교환상인 역), 꾸미기 설치·안내용</li>
-              <li>이벤트 전용 맵으로 쓸 필드 지정, 지정 몬스터 및 드랍 아이템 확정</li>
-              <li>교환 가능한 장비/꾸미기 재료 목록과 필요 개수 확정</li>
-            </ul>
-          </li>
-          <li><strong>당일 진행 (14:00~18:00, 자유 반복 참여)</strong>
-            <ul>
-              <li>14:00 사슴상 앞 집결, 오리엔테이션(입장-사냥-교환-꾸미기 흐름 안내)</li>
-              <li>14:15 '문지기' 역 GM에게 메소 입장료 제출 후 '그 시절 마을' 입장</li>
-              <li>14:15~16:30 <strong>자유 사냥·교환 시간:</strong> 지정 몬스터 사냥 → '교환상인' 역 GM에게 아이템 전달 → 장비 또는 꾸미기 재료 수령 → 꾸미기 재료는 광장 안내 GM에게 즉시 전달해 마을에 설치</li>
-              <li>16:30~17:00 완성된 마을 광장 감상 및 기념 촬영</li>
-              <li>17:00~17:30 마무리 인사 및 소감 나누기</li>
-            </ul>
-          </li>
-          <li><strong>마무리</strong>
-            <ul>
-              <li>참가 경품은 인게임 우편(메소·아이템)으로 즉시 지급</li>
-              <li>완성된 마을 사진은 사후 SNS 카드뉴스로 별도 제작·업로드</li>
-            </ul>
-          </li>
-        </ol>
-
-        <h3><span class="mono">06</span>예산 및 자원</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>항목</th><th>내용</th><th>예상 비용</th></tr></thead>
-            <tbody>
-              <tr><td class="k">사냥 교환용 장비 아이템</td><td>참가자 교환용 장비 확보</td><td class="c">35만원</td></tr>
-              <tr><td class="k">꾸미기용 설치 재료</td><td>광장 장식용 아이템</td><td class="c">20만원</td></tr>
-              <tr><td class="k">경품(인게임 메소·아이템)</td><td>전체 참가 아이템</td><td class="c">20만원</td></tr>
-              <tr><td class="k">진행 인력</td><td>문지기 역 1명 + 교환상인 역 1명 + 꾸미기·안내역 1명</td><td class="c">40만원</td></tr>
-              <tr><td class="k">홍보물</td><td>사전 안내 카드뉴스, SNS 광고</td><td class="c">15만원</td></tr>
-              <tr class="total"><td>합계</td><td></td><td class="c">약 130만원</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note-small">입장료로 걷힌 메소는 경품 재원 일부로 재활용 가능</p>
-
-        <h3><span class="mono">07</span>기대 효과 및 홍보 전략</h3>
-        <ul>
-          <li><strong>기대 효과:</strong> 참가자가 사냥할수록 마을이 실제로 채워지는 것을 눈으로 확인할 수 있어 개인의 참여가 공동의 결과물로 이어지는 성취감을 준다. 원작 '행복한 마을'과 비슷한 겨울 감성으로 향수를 자연스럽게 자극한다.</li>
-          <li><strong>홍보 전략:</strong>
-            <ul>
-              <li>사전 티저: "그 시절 겨울, 그 마을이 돌아온다" 컨셉의 카드뉴스 배포</li>
-              <li>실시간 인증: 채워져 가는 마을 광장 모습을 커뮤니티에 실시간 공유</li>
-              <li>해시태그 챌린지: <code>#메이플랜드그시절마을</code> <code>#근본이즘</code> 해시태그로 참여 후기 확산</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-
-      <!-- ===== C. 재미요소 분석 ===== -->
-      <div class="panel doc" role="tabpanel" id="panel-fun" aria-labelledby="tab-fun" hidden>
-        <div class="fun-nav">
-          <button type="button" class="fun-btn" id="fun-prev" aria-label="이전 재미요소 분석">&lsaquo;</button>
-          <span class="mono fun-count" id="fun-count" aria-live="polite">1 / 2</span>
-          <button type="button" class="fun-btn" id="fun-next" aria-label="다음 재미요소 분석">&rsaquo;</button>
-        </div>
-        <div class="fun-slide" data-fun="0">
-        <div class="doc-cover">
-          <span class="mono">Game Analysis · 2026-10-07</span>
-          <h3>트릭컬 리바이브 재미요소 분석</h3>
-          <div class="sub">3주년 이벤트 '600뽑기 증정' 시점 플레이</div>
-        </div>
-
-        <h3><span class="mono">01</span>분석 개요</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>항목</th><th>내용</th></tr></thead>
-            <tbody>
-              <tr><td class="k">게임</td><td>트릭컬 리바이브 (Epid Games) · 모바일/PC 수집형 RPG</td></tr>
-              <tr><td class="k">분석 시점</td><td>3주년 업데이트 — 접속만 하면 최대 600회 모집(뽑기)을 지급하는 기념 이벤트 기간</td></tr>
-              <tr><td class="k">분석 방법</td><td>직접 플레이 후 재미 유형(감각·판타지·서사·도전·교류·발견·표현·소일거리)별로 분류</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3><span class="mono">02</span>재미요소 분석</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>재미 유형</th><th>게임 속 요소</th><th>왜 재미있는가</th></tr></thead>
-            <tbody>
-              <tr><td class="k">감각</td><td>SD 캐릭터의 과장된 모션, 볼을 잡아당기는 '볼따구' 상호작용</td><td>전투·성장과 상관없는 터치 반응만으로도 손맛과 귀여움을 즉시 전달한다</td></tr>
-              <tr><td class="k">서사</td><td>엉뚱하고 병맛 섞인 메인 스토리, 캐릭터별 개별 에피소드</td><td>귀여운 그림체와 반전되는 블랙코미디가 '다음엔 무슨 사고를 칠까' 하는 기대를 만든다</td></tr>
-              <tr><td class="k">판타지</td><td>플레이어가 사도들을 이끄는 '교주'가 되는 설정</td><td>캐릭터들이 플레이어를 직접 따르고 반응하기 때문에 수집 대상이 아니라 '내 사람들'로 느껴진다</td></tr>
-              <tr><td class="k">발견 · 수집</td><td>3주년 600뽑기로 다수의 사도를 한 번에 획득</td><td>뽑기 결과를 확인하는 순간의 기대감이 600번 반복되고, 도감이 빠르게 채워지며 새 캐릭터를 알아가는 재미가 커진다</td></tr>
-              <tr><td class="k">도전</td><td>성격(속성) 상성과 전열·후열 배치를 고려한 편성</td><td>뽑기로 선택지가 넓어진 뒤라 '어떤 조합이 이기는가'를 실험하는 전략적 재미가 살아난다</td></tr>
-              <tr><td class="k">표현</td><td>교주 전용 공간 꾸미기, 덱 편성 개성</td><td>같은 캐릭터를 가져도 배치와 꾸미기가 달라 나만의 플레이 결과물이 남는다</td></tr>
-              <tr><td class="k">소일거리</td><td>자동 전투·방치 보상·일일 루틴</td><td>짧은 시간 접속해도 성장이 쌓여 부담 없이 매일 들어오게 만든다</td></tr>
-              <tr><td class="k">교류</td><td>커뮤니티 밈·팬아트, 공유되는 뽑기 결과</td><td>캐릭터 개성이 강해 밈이 잘 만들어지고, 3주년 600뽑기 결과 인증이 유저 간 대화거리가 된다</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3><span class="mono">03</span>3주년 '600뽑기' 이벤트가 만든 재미</h3>
-        <ul>
-          <li><strong>진입 장벽 해소:</strong> 신규·복귀 유저도 주요 캐릭터를 한 번에 확보할 수 있어 "늦게 시작해서 불리하다"는 부담이 줄어든다.</li>
-          <li><strong>뽑기 피로 대신 축제감:</strong> 과금 압박 없이 대량으로 뽑기 때문에 결과가 좋든 나쁘든 '이벤트를 즐긴다'는 감정이 먼저 남는다.</li>
-          <li><strong>다음 콘텐츠로 연결:</strong> 캐릭터가 많아지면서 육성·편성 콘텐츠로 자연스럽게 이어져, 이벤트 이후에도 플레이할 이유가 생긴다.</li>
-        </ul>
-
-        <h3><span class="mono">04</span>아쉬운 점 (QA 관점)</h3>
-        <ul>
-          <li>대량 뽑기 직후 보유 캐릭터가 급증해 <strong>육성 재화가 부족</strong>해지는 병목 구간이 생긴다.</li>
-          <li>캐릭터 수가 많아지면 어떤 캐릭터부터 키워야 할지 안내가 부족해 신규 유저가 길을 잃기 쉽다.</li>
-        </ul>
-
-        <h3><span class="mono">05</span>정리</h3>
-        <p>트릭컬 리바이브의 핵심 재미는 <strong>"귀여운데 엉뚱한 캐릭터와의 관계"</strong>다. 볼따구 같은 감각적 상호작용과 병맛 서사가 캐릭터에 대한 애착을 만들고, 3주년 600뽑기는 그 애착의 대상을 한꺼번에 늘려 수집·편성의 재미까지 이어지게 한다.</p>
-
-        </div>
-
-        <div class="fun-slide" data-fun="1" hidden>
-        <div class="doc-cover">
-          <span class="mono">Game Analysis · 2026-11-18</span>
-          <h3>소드 x 스태프: 화산귀환 콜라보 재미요소 분석</h3>
-        </div>
-
-        <h3><span class="mono">01</span>분석 개요</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>항목</th><th>내용</th></tr></thead>
-            <tbody>
-              <tr><td class="k">게임</td><td>소드 x 스태프 · 모바일 방치형 RPG (웹툰 '화산귀환' 콜라보 기간 플레이)</td></tr>
-              <tr><td class="k">플레이 기록</td><td>플레이 시간 2시간 10분 · 레벨 25 · 클래스 레벨 15 · 전투력 26.2k</td></tr>
-              <tr><td class="k">분석 방법</td><td>직접 플레이 후 재미 유형별로 분류하고, 가장 재미있었던 구간의 성장 루프를 단계별로 분해</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3><span class="mono">02</span>재미요소 분석</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>재미 유형</th><th>게임 속 요소</th><th>왜 재미있는가</th></tr></thead>
-            <tbody>
-              <tr><td class="k">발견</td><td>숲의 나라를 돌아다니며 만나는 몬스터와 드롭 재료·장비</td><td>이동과 사냥이 곧 '이번엔 뭐가 나올까'를 확인하는 과정이 되어, 같은 전투도 보상을 기대하며 하게 된다</td></tr>
-              <tr><td class="k">도전 · 성장</td><td>사냥으로 얻은 재료와 장비로 캐릭터 강화</td><td>방금 잡은 몬스터의 전리품이 바로 전투력으로 바뀌어, 내 플레이가 성장의 원인이라는 점이 분명하다</td></tr>
-              <tr><td class="k">도전 · 목표</td><td>다음 지역으로 넘어갈 때 표시되는 적정 전투력</td><td>내 전투력과 비교하는 순간 부족한 만큼이 다음 목표가 되고, 넘어서면 강해졌다는 사실이 숫자로 확인된다</td></tr>
-              <tr><td class="k">소일거리</td><td>퀘스트 완료 보상으로 지급되는 뽑기 재화</td><td>무엇을 할지 고민하지 않아도 퀘스트를 따라가면 진행과 보상이 함께 쌓인다</td></tr>
-              <tr><td class="k">발견 · 수집</td><td>뽑기 재화로 돌리는 스킬 뽑기</td><td>사냥이 주는 예측 가능한 성장과 달리, 어떤 스킬이 나올지 모르는 기대감이 루프에 변화를 준다</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3><span class="mono">03</span>핵심 성장 루프</h3>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>단계</th><th>플레이어 행동</th><th>다음 단계로 이끄는 힘</th></tr></thead>
-            <tbody>
-              <tr><td class="k">① 탐색</td><td>숲의 나라를 돌아다니며 몬스터를 찾음</td><td>새로운 몬스터와 드롭에 대한 기대</td></tr>
-              <tr><td class="k">② 사냥</td><td>몬스터를 잡아 재료와 장비 획득</td><td>손에 들어온 전리품을 바로 쓰고 싶은 마음</td></tr>
-              <tr><td class="k">③ 강화</td><td>재료와 장비로 캐릭터 성장</td><td>올라간 전투력으로 더 진행할 수 있다는 확신</td></tr>
-              <tr><td class="k">④ 퀘스트</td><td>진행 중 퀘스트를 완료하고 뽑기 재화 획득</td><td>모인 재화로 뽑기를 돌릴 수 있다는 기대</td></tr>
-              <tr><td class="k">⑤ 스킬 뽑기</td><td>재화를 사용해 스킬 획득</td><td>새 스킬로 강해진 만큼 다음 지역에 도전할 이유</td></tr>
-              <tr><td class="k">⑥ 다음 지역</td><td>적정 전투력을 확인하고 이동</td><td>새 지역에서 ① 탐색으로 돌아가며 루프 반복</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3><span class="mono">04</span>성장이 잘된다고 느낀 이유</h3>
-        <ul>
-          <li><strong>성장 경로가 두 갈래다:</strong> 사냥은 재료·장비로 꾸준한 성장을, 퀘스트는 뽑기 재화로 기대감 있는 성장을 준다. 한 번의 플레이에서 두 종류의 보상을 함께 받는다.</li>
-          <li><strong>목표가 숫자로 보인다:</strong> 적정 전투력이 표시되어 지금 더 키워야 하는지, 넘어가도 되는지 스스로 판단할 수 있다.</li>
-          <li><strong>뽑기의 불안을 천장이 줄인다:</strong> 스킬 뽑기에 천장이 있어 운이 나빠도 재화를 모으는 일이 헛되지 않고, 퀘스트 보상의 가치도 유지된다.</li>
-        </ul>
-
-        <h3><span class="mono">05</span>추가 검증이 필요한 부분 (QA 관점)</h3>
-        <ul>
-          <li><strong>성장 병목 시점:</strong> 이번 구간에서는 성장이 원활했지만, 적정 전투력 상승 폭이 재료·장비 수급을 앞지르는 지점이 언제 오는지는 더 플레이해야 알 수 있다.</li>
-          <li><strong>뽑기 재화 수급:</strong> 퀘스트를 대부분 완료한 뒤에도 재화를 꾸준히 얻을 경로가 있는지, 천장까지 필요한 재화를 무과금으로 모으는 데 얼마나 걸리는지 측정이 필요하다.</li>
-        </ul>
-
-        <h3><span class="mono">06</span>화산귀환 콜라보 구성과 기대 재미</h3>
-        <p>콜라보 기간은 <strong>11월 11일 – 12월 1일</strong>로, 11월 4일 출시 후 일주일 만에 시작했다. 아래 표는 공개된 구성을 재미 유형으로 분류한 것이다.</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>재미 유형</th><th>콜라보 구성</th><th>기대되는 재미</th></tr></thead>
-            <tbody>
-              <tr><td class="k">판타지</td><td>동료 청명·백천·유이설·윤종·조걸, 화산파 검법 스킬</td><td>원작의 화산파 일원을 내 파티로 데리고 다니며 함께 싸운다는 상상을 실현한다</td></tr>
-              <tr><td class="k">발견 · 수집</td><td>매화검, 암향백매화, 육합공 심법, 매화문 단패, 매화향 옥병</td><td>원작 팬이 이름만 보고도 알아보는 아이템을 모으는 재미가 생긴다</td></tr>
-              <tr><td class="k">서사</td><td>단계별 화산파 스토리 이벤트</td><td>본편 성장과 별개로 익숙한 인물들의 이야기를 게임 안에서 따라간다</td></tr>
-              <tr><td class="k">소일거리</td><td>퍼즐, 3매칭 퍼즐 이벤트</td><td>사냥과 강화 사이에 가볍게 즐길 수 있어 플레이 리듬을 바꿔 준다</td></tr>
-              <tr><td class="k">표현</td><td>청명·백천·유이설 무복과 머리 모양 스킨, 매화 머리 장식, 매화나무·화산 봉우리 하우징 스킨</td><td>캐릭터와 내 공간을 화산파 분위기로 꾸며 취향을 드러낼 수 있다</td></tr>
-              <tr><td class="k">발견</td><td>화산파 동료 5인의 하우징 무작위 방문</td><td>누가 찾아올지 모르는 우연이 전투 밖에서도 캐릭터를 만나는 순간을 만든다</td></tr>
-              <tr><td class="k">교류</td><td>이모티콘 16종(협업 6종·웹툰 10종), 총 1,000만 원 규모 팬아트 공모전</td><td>유저끼리 원작 코드로 소통하고, 창작물로 콜라보를 함께 즐기게 한다</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3><span class="mono">07</span>콜라보 설계 포인트</h3>
-        <ul>
-          <li><strong>본편에 부족한 재미를 채운다:</strong> 직접 플레이한 본편의 재미가 발견·도전·소일거리에 집중됐다면, 콜라보는 판타지·서사·표현·교류를 더해 재미의 폭을 넓힌다.</li>
-          <li><strong>무료 획득으로 참여 문턱을 낮춘다:</strong> 윤종을 이벤트로 무료 지급해, 과금하지 않는 유저도 콜라보 동료를 직접 써 볼 수 있다.</li>
-          <li><strong>출시 초반의 관심을 이어 간다:</strong> 출시 일주일 뒤 약 3주간 진행되는 일정이라, 신규 유저가 초반 성장을 마칠 즈음 새로운 플레이 목표를 제공한다.</li>
-          <li><strong>전투 밖 콘텐츠로 애착을 만든다:</strong> 하우징 방문, 스토리, 이모티콘이 원작 캐릭터를 전투 유닛 이상의 존재로 느끼게 한다.</li>
-        </ul>
-
-        <h3><span class="mono">08</span>콜라보 플레이로 검증할 항목 (QA 관점)</h3>
-        <ul>
-          <li><strong>획득 조건:</strong> 윤종의 실제 획득 조건과, 공개 자료에서 확인되지 않은 나머지 4인의 획득 방식을 확인한다.</li>
-          <li><strong>성장 루프 연결:</strong> 콜라보 동료와 스킬이 전투력과 지역 진행에 실제로 영향을 주는지, 이벤트가 본편 성장과 분리되어 있는지 확인한다.</li>
-          <li><strong>원작 재현도:</strong> 화산파 검법 연출과 캐릭터 대사가 원작의 개성을 살리는지 확인한다.</li>
-          <li><strong>종료 후 처리:</strong> 12월 1일 이후 콜라보 동료·스킨·아이템의 사용 가능 여부와 남은 이벤트 재화 처리를 확인한다.</li>
-        </ul>
-
-        <h3><span class="mono">09</span>정리</h3>
-        <p>소드 x 스태프의 핵심 재미는 <strong>"사냥한 만큼 강해지고, 강해진 만큼 다음 지역으로 나아가는 성장 루프"</strong>다. 탐색·사냥·강화가 꾸준한 성장을 만들고, 퀘스트와 스킬 뽑기가 기대감을 더하며, 적정 전투력이 다음 목표를 분명하게 보여 준다. 화산귀환 콜라보는 이 루프 위에 판타지·서사·표현·교류의 재미를 더하도록 구성되어 있다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="mono">05</span>
-        <h2>연락처</h2>
-      </div>
-      <p class="big">
-        버그 리포트든 제안이든,<br>
-        <span class="email">sudaengipyochang@gmail.com</span> 으로 보내주세요.
-      </p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; width:100%;">
-    <span>© 2026 신도훈</span>
-    <a href="#top" style="text-decoration:none;">맨 위로 ↑</a>
+  <div class="wrap">
+    <span>© 2026 신도훈 · sudaengipyochang@gmail.com</span>
+    <a href="#top">맨 위로</a>
   </div>
 </footer>
-
-<script>
-  (function () {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-    function select(tab) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab); });
-      tab.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return;
-        var next = tabs[(i + d + tabs.length) % tabs.length];
-        select(next);
-        next.focus();
-      });
-    });
-  })();
-
-  (function () {
-    var slides = Array.prototype.slice.call(document.querySelectorAll('.fun-slide'));
-    var prev = document.getElementById('fun-prev');
-    var next = document.getElementById('fun-next');
-    var count = document.getElementById('fun-count');
-    var idx = 0;
-    function show(i) {
-      idx = (i + slides.length) % slides.length;
-      slides.forEach(function (s, n) { s.hidden = n !== idx; });
-      count.textContent = (idx + 1) + ' / ' + slides.length;
-    }
-    prev.addEventListener('click', function () { show(idx - 1); });
-    next.addEventListener('click', function () { show(idx + 1); });
-    document.addEventListener('keydown', function (e) {
-      var panel = document.getElementById('panel-fun');
-      if (panel.hidden || e.target.closest('.tabs')) return;
-      if (e.key === 'ArrowLeft') show(idx - 1);
-      if (e.key === 'ArrowRight') show(idx + 1);
-    });
-  })();
-</script>
 
 </body>
 </html>

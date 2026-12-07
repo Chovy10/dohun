@@ -1,10 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>게임회사 레벨체크</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* Layout: an RPG character sheet, stats on the left and live results on the right */
 :root{
   --bg:#e9edf2;--card:#fbfcfd;--sunk:#dde3ea;--line:#c3ccd7;
   --fg:#16202c;--muted:#566476;--accent:#2546d8;--accent-soft:#d9e0fb;
@@ -25,6 +28,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--body);word-break:keep-all}
 .page{max-width:1240px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.back{display:inline-block;margin-bottom:6px;font-size:13px;color:var(--muted);text-decoration:none}.back:hover{color:var(--accent)}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.2}
 h1{font-size:clamp(34px,5vw,52px)}
@@ -139,6 +143,7 @@ svg .n{font-family:var(--mono);font-weight:700}
 <div class="page">
   <header class="top">
     <div>
+      <a class="back" href="index.html">신도훈 포트폴리오로</a>
       <h1>게임회사 레벨체크</h1>
       <p class="lead">내 스펙을 넣고 직군별 레벨을 확인하세요</p>
     </div>

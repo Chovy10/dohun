@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>데이터 분석 | 신도훈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  .tbl-wrap td.n, .tbl-wrap th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tbl-wrap tr.pick td { background: var(--mint-wash); color: var(--ink); }
+  .quote { margin-top: 20px; padding: 18px 22px; border-left: 3px solid var(--accent); background: var(--paper-alt); color: var(--ink); font-weight: 500; }
+  .files { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.92rem; }
+  .files a { color: var(--accent); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="name" href="index.html">신도훈</a>
+    <nav aria-label="포트폴리오 메뉴">
+      <a href="study.html">공부</a>
+      <a href="event.html">이벤트 기획</a>
+      <a href="gamePlay.html">게임 플레이</a>
+      <a href="data.html" class="on" aria-current="page">데이터 분석</a>
+      <a href="analysis.html">게임 분석</a>
+      <a href="bukangi-multicount.html">기획서</a>
+      <a href="forge/index.html">게임</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" id="top">
+    <div class="wrap">
+      <span class="kicker">04 데이터 분석 · 2026.09.03 ~ 10.01</span>
+      <h1>모바일인덱스 실시간 매출 순위 분석</h1>
+      <p>모바일인덱스 국내 게임 매출 순위를 세 시점에 걸쳐 직접 옮겨 적고, 그 자료로 지금 시작하기 좋은 게임을 골랐습니다.</p>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap doc">
+      <div class="stats" style="margin-top:0">
+        <div class="stat"><b>3개 시점</b><span>9/3 · 9/17 · 10/1</span></div>
+        <div class="stat"><b>6개 순위표</b><span>Google Play · App Store 각 TOP 45~46</span></div>
+        <div class="stat"><b>80종</b><span>서로 다른 게임 (같은 게임의 다른 표기는 합침)</span></div>
+      </div>
+      <p class="files">원자료:
+        <a href="data/모바일인덱스_실시간순위.md">9/3, 9/17 순위</a>
+        <a href="data/모바일인덱스_실시간순위_2026-10-01.md">10/1 순위</a>
+      </p>
+
+      <h3><span class="mono">01</span>결론</h3>
+      <p class="quote">지금 시작할 게임은 메이플 키우기입니다. 매출 1위를 쫓기보다, 오래, 그리고 양쪽 스토어에서 순위를 지키는 게임을 고르는 것이 맞습니다.</p>
+      <p>메이플 키우기는 한 달(9/3~10/1) 동안 6개 순위표 모두에서 4~8위를 지켰고, Google(평균 7.0위)과 App Store(평균 4.3위) 양쪽에서 고르게 강합니다. 같은 기간 신작 MMORPG가 1위로 들어오고 명조가 업데이트로 App Store 1위에 오르는 등 상위권이 크게 움직였지만 순위가 흔들리지 않았습니다. 차선은 상위권 중 유일하게 순위가 오르고 있는 운빨존많겜입니다.</p>
+
+      <h4>데이터에서 확인한 4가지</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>발견</th><th>근거</th><th>의미</th></tr></thead>
+          <tbody>
+            <tr><td class="k">1위는 신작 MMORPG가 이어받는다</td><td>SOL(6월) → 제우스(9/3 Google 1위) → 이클립스(9/17 양대 1위, 10/1 App Store 9위로 하락)</td><td>매출 1위가 오래 할 게임은 아니다. 출시 직후 1위 게임은 바로 판단하지 않는다</td></tr>
+            <tr><td class="k">업데이트·이벤트가 순위를 단기간에 바꾼다</td><td>명조 App Store 순위권 밖 → 1위(3.7 업데이트), 트릭컬 Google 순위권 밖 → 6위(3주년), 드래곤빌리지3 이벤트 후 23 → 43위</td><td>순위가 튄 시점은 평소 실력이 아니다. 업데이트 직후가 입문 타이밍</td></tr>
+            <tr><td class="k">두 스토어는 다른 시장이다</td><td>Google은 MMORPG·4X 강세, App Store는 스포츠·보드·PC/콘솔 IP·서브컬처 강세. App Store는 2주마다 순위표의 약 1/3이 바뀜</td><td>한 스토어 순위만 보면 판단을 그르친다. 양쪽 모두 상위인 게임이 안전</td></tr>
+            <tr><td class="k">상위권은 소수 게임이 지킨다</td><td>80종 중 6개 순위표에 모두 든 게임은 20종. NEXON(8자리)·Century Games(6자리)가 가장 많음</td><td>이 20종이 검증된 후보군이다</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="mono">02</span>추천 근거: 메이플 키우기 (NEXON)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>근거</th><th>수치</th></tr></thead>
+          <tbody>
+            <tr><td class="k">꾸준함</td><td>6개 순위표 모두 TOP 8 안(최고 4위, 최저 8위). 변동 폭 4계단으로, 리니지라이크·4X를 뺀 후보 중 가장 좁음</td></tr>
+            <tr><td class="k">두 스토어 모두 강함</td><td>Google 평균 7.0위, App Store 평균 4.3위</td></tr>
+            <tr><td class="k">흔들리지 않음</td><td>이클립스가 1위로 들어오고(9/17) 명조가 App Store 1위에 오르는(10/1) 동안에도 4~8위 유지</td></tr>
+            <tr><td class="k">플레이 부담</td><td>방치형 키우기라 시간 부담이 적고, 서버 단위 과금 경쟁이 핵심인 구조가 아님</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>고른 방법</h4>
+      <p>매출 순위는 재미 순위가 아니어서 아래 기준을 차례로 적용했습니다.</p>
+      <ol>
+        <li>오래 살아남을 게임인가: 6개 순위표에 모두 들어 있는 게임(20종)만 남겼습니다.</li>
+        <li>출시 직후 반짝 효과는 아닌가: 출시 3개월이 안 된 게임(제우스 8/26, 이클립스 9/10 출시)을 뺐습니다.</li>
+        <li>무과금·소과금 플레이어가 즐길 만한가: 소수의 고액 결제자가 매출을 이끄는 리니지라이크 MMORPG(리니지M, SOL: enchant, 오딘)와 서버 전쟁형 4X 전략(WOS, 킹샷, 라스트 워)을 뺐습니다.</li>
+        <li>남은 게임을 평균 순위, 변동 폭, 두 스토어 간 차이, 추세로 비교했습니다.</li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>후보 (6개 모두 진입한 20종 중 상위 8종)</th><th class="n">평균</th><th class="n">범위</th><th class="n">Google</th><th class="n">App</th><th>추세 (9/3 → 10/1)</th><th>판단</th></tr></thead>
+          <tbody>
+            <tr><td class="k">제우스: 오만의 신</td><td class="n">2.0</td><td class="n">1~4</td><td class="n">1.3</td><td class="n">2.7</td><td>유지</td><td>제외: 출시 5주차, 리니지라이크</td></tr>
+            <tr><td class="k">리니지M</td><td class="n">2.7</td><td class="n">1~5</td><td class="n">3.3</td><td class="n">2.0</td><td>소폭 하락</td><td>제외: 리니지라이크</td></tr>
+            <tr><td class="k">WOS: 화이트아웃 서바이벌</td><td class="n">5.5</td><td class="n">4~8</td><td class="n">4.0</td><td class="n">7.0</td><td>유지</td><td>제외: 4X 전략</td></tr>
+            <tr class="pick"><td class="k">메이플 키우기</td><td class="n">5.7</td><td class="n">4~8</td><td class="n">7.0</td><td class="n">4.3</td><td>유지</td><td>추천</td></tr>
+            <tr><td class="k">운빨존많겜</td><td class="n">9.2</td><td class="n">5~15</td><td class="n">12.0</td><td class="n">6.3</td><td>상승 (Google 15 → 11 → 10)</td><td>차선</td></tr>
+            <tr><td class="k">킹샷</td><td class="n">9.2</td><td class="n">5~16</td><td class="n">5.7</td><td class="n">12.7</td><td>하락</td><td>제외: 4X 전략</td></tr>
+            <tr><td class="k">가십하버</td><td class="n">9.8</td><td class="n">6~12</td><td class="n">10.0</td><td class="n">9.7</td><td>유지</td><td>후보</td></tr>
+            <tr><td class="k">로얄 매치</td><td class="n">12.5</td><td class="n">9~18</td><td class="n">10.3</td><td class="n">14.7</td><td>소폭 하락</td><td>후보</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-small">평균 순위는 6개 순위표의 단순 평균입니다. 순위권 밖이면 50위로 계산했습니다.</p>
+
+      <h4>취향별 대안</h4>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>원하는 것</th><th>게임</th><th>근거와 할 일</th></tr></thead>
+          <tbody>
+            <tr><td class="k">친구와 협동</td><td>운빨존많겜</td><td>상위권 중 유일하게 순위가 오르는 중(Google 15 → 11 → 10위), App Store 5~7위. 지금 바로 시작</td></tr>
+            <tr><td class="k">MMORPG</td><td>제우스: 오만의 신</td><td>출시 5주가 지난 10/1에도 1~4위. 출시 3개월이 되는 11/26까지 TOP 5 유지를 확인한 뒤 시작</td></tr>
+            <tr><td class="k">서브컬처·오픈월드</td><td>명조: 워더링 웨이브</td><td>9/30 3.7 업데이트 다음 날 App Store 1위. 새 지역·캐릭터가 막 나온 지금이 입문 타이밍</td></tr>
+            <tr><td class="k">가벼운 퍼즐·머지</td><td>가십하버, 로얄 매치</td><td>가십하버는 6~12위로 안정적. 로얄 매치는 App Store에서 하락 중이라 차순위</td></tr>
+            <tr><td class="k">사람 많은 플랫폼</td><td>로블록스</td><td>Google 8 → 8 → 3위, App Store 순위권 밖 → 11 → 10위로 꾸준히 상승</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>2주 뒤 점검 (10/15)</h4>
+      <p>모바일인덱스 실시간 순위를 같은 시각에 다시 확인하고, 아래 기준으로 계속할지 정합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>상황</th><th>할 일</th></tr></thead>
+          <tbody>
+            <tr><td>메이플 키우기가 양 스토어 TOP 10 유지</td><td>계속 플레이</td></tr>
+            <tr><td>한쪽 스토어에서 TOP 10 밖으로 밀림</td><td>2주 뒤(10/29) 한 번 더 확인</td></tr>
+            <tr><td>두 번 연속 TOP 10 밖</td><td>차선인 운빨존많겜으로 전환 검토</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>피해야 할 것</h4>
+      <ul>
+        <li>출시 1~2주 된 1위 게임에 바로 뛰어들기. 이클립스는 1위 후 2주 만에 App Store 9위로 떨어졌습니다.</li>
+        <li>"N뽑기 증정" 이벤트만 보고 시작하기. 드래곤빌리지3은 이벤트 후 23위에서 43위로 떨어졌습니다.</li>
+        <li>순위가 계속 떨어지는 게임을 새로 시작하기. 마비노기 모바일, Pokémon GO, 쿠키런 키우기는 9/3보다 순위가 크게 내려갔습니다.</li>
+      </ul>
+
+      <h3><span class="mono">03</span>신작 MMORPG가 1위를 이어받는 패턴</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>게임</th><th>출시일</th><th class="n">9/3 (G/A)</th><th class="n">9/17 (G/A)</th><th class="n">10/1 (G/A)</th></tr></thead>
+          <tbody>
+            <tr><td class="k">SOL: enchant (Netmarble)</td><td class="d">6/18</td><td class="n">3 / 28</td><td class="n">7 / 25</td><td class="n">9 / 20</td></tr>
+            <tr><td class="k">제우스: 오만의 신 (Com2uS)</td><td class="d">8/26</td><td class="n">1 / 2</td><td class="n">2 / 2</td><td class="n">1 / 4</td></tr>
+            <tr><td class="k">이클립스: 더 어웨이크닝 (Smilegate)</td><td class="d">9/10</td><td class="n">출시 전</td><td class="n">1 / 1</td><td class="n">2 / 9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>6월~9월 석 달 사이 MMORPG 신작 3종이 차례로 1위에 올랐습니다. 이 데이터에서 1위는 신작 MMORPG와 리니지M(9/3 App Store 1위)이 나눠 가졌고, 예외는 10/1 App Store 1위인 명조(업데이트 효과) 하나입니다.</li>
+        <li>이클립스는 App Store에서 더 빨리 떨어졌습니다(G 1 → 2, A 1 → 9). 다만 SOL은 반대로 Google에서 내려가고 App Store에서는 오르고 있어, "App Store가 먼저 빠진다"고 일반화하기는 어렵습니다.</li>
+        <li>제우스는 출시 5주가 지난 10/1에도 Google 1위·App Store 4위로, 같은 시기 신작 중 가장 오래 버티고 있습니다.</li>
+      </ul>
+
+      <h3><span class="mono">04</span>이벤트·업데이트가 순위를 끌어올림</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>게임</th><th>계기</th><th>순위 변화</th></tr></thead>
+          <tbody>
+            <tr><td class="k">명조: 워더링 웨이브</td><td>9/30 3.7 업데이트 (새 캐릭터·지역)</td><td>App Store 순위권 밖 → 1위(10/1). 같은 날 Google은 15위 → 22위로 오히려 하락</td></tr>
+            <tr><td class="k">트릭컬 리바이브</td><td>3주년 "600뽑기 증정"</td><td>Google 36위(9/3) → 순위권 밖(9/17) → 6위(10/1)</td></tr>
+            <tr><td class="k">후더덕 서바이벌</td><td>9/18 출시, "777뽑기 증정"</td><td>출시 2주 만에 Google 19위 · App Store 28위</td></tr>
+            <tr><td class="k">드래곤빌리지3</td><td>"100일 100뽑" 이벤트</td><td>App Store 23위(9/3) → 34위(9/17) → 43위(10/1). 이벤트가 끝난 뒤 효과가 빠진 사례</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>앱 이름에 "N뽑기 증정"을 붙이는 방식이 3종(트릭컬, 후더덕, 드래곤빌리지3)에서 보였습니다. 업데이트로 순위가 크게 튀는 게임은 평소 순위보다 업데이트 주기를 같이 봐야 합니다. 다만 근거가 명조·트릭컬 두 사례뿐이라 장르 전체의 특성으로 단정하기는 어렵습니다.</p>
+
+      <h3><span class="mono">05</span>스토어별 성격 차이</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>Google Play에서 더 강함</th><th>App Store에서 더 강함</th></tr></thead>
+          <tbody>
+            <tr><td class="k">대표 게임</td><td>SOL: enchant (G 6.3 / A 24.3)<br>오딘 (G 10.7 / A 21.7)<br>킹샷 (G 5.7 / A 12.7)<br>라스트 워 (G 13.3 / A 24.7)</td><td>컴투스프로야구V26 (A 4.7 / G 27.0)<br>FC Online M (A 6.7 / G 30위권·이탈)<br>명조 (10/1 A 1 / G 22)</td></tr>
+            <tr><td class="k">한쪽에만 등장</td><td>라스트 Z, 로얄 킹덤, 리니지W, 뮤 모나크2, 트릭컬, 냥코 대전쟁 등 12종</td><td>한게임 섯다&amp;맞고·포커, 배틀그라운드, 와일드 리프트, 붕괴: 스타레일, 젠레스 존 제로, SD건담 G제네 등 22종</td></tr>
+            <tr><td class="k">장르 성격</td><td>MMORPG · 4X 전략</td><td>스포츠 · 보드/카지노 · PC·콘솔 IP · 서브컬처</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="mono">06</span>순위 변동성</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>구간</th><th class="n">Google 신규 진입 / 이탈</th><th class="n">App Store 신규 진입 / 이탈</th></tr></thead>
+          <tbody>
+            <tr><td class="k">9/3 → 9/17</td><td class="n">9 / 8</td><td class="n">16 / 15</td></tr>
+            <tr><td class="k">9/17 → 10/1</td><td class="n">7 / 7</td><td class="n">16 / 16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>App Store는 2주마다 순위표의 약 1/3(16/45)이 바뀌고, Google은 1/6~1/5 수준입니다. 바뀌는 자리는 대부분 30위 아래지만, 명조(1위)·SD건담(13위)·WPL(17위)처럼 상위권에 바로 들어오는 경우도 있습니다.</p>
+
+      <h3><span class="mono">07</span>9/3보다 순위가 크게 떨어진 게임</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>게임</th><th>Google 9/3 → 9/17 → 10/1</th><th>App Store 9/3 → 9/17 → 10/1</th></tr></thead>
+          <tbody>
+            <tr><td class="k">마비노기 모바일</td><td>17 → 43 → 41</td><td>16 → 12 → 34</td></tr>
+            <tr><td class="k">Pokémon GO</td><td>27 → 33 → 42</td><td>14 → 18 → 33</td></tr>
+            <tr><td class="k">쿠키런 키우기</td><td>12 → 19 → 18</td><td>8 → 19 → 25</td></tr>
+            <tr><td class="k">뱀피르 (Netmarble)</td><td>30 → 27 → 이탈</td><td>순위권 밖 → 37 → 이탈</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><span class="mono">08</span>퍼블리셔 점유율 (10/1, 두 스토어 합산 92자리)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>퍼블리셔</th><th class="n">자리</th><th>주요 게임</th></tr></thead>
+          <tbody>
+            <tr><td class="k">NEXON</td><td class="n">8</td><td>메이플 키우기, FC 모바일, FC Online M, 마비노기 모바일, 메이플스토리M</td></tr>
+            <tr><td class="k">Century Games</td><td class="n">6</td><td>WOS, 킹샷, 테이스티 트레블 (3종 모두 두 스토어에 진입)</td></tr>
+            <tr><td class="k">NC</td><td class="n">4</td><td>리니지M, AION2, 리니지W (리니지M(12)까지 따로 세면 5)</td></tr>
+            <tr><td class="k">Com2uS / NHN / Microfun</td><td class="n">각 4</td><td>제우스·컴프야 / 한게임 포커·섯다 / 가십하버·씨사이드</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>NEXON은 여러 게임을 고르게 올리고, Century Games는 적은 수의 게임을 두 스토어 상위권에 동시에 올리는 구조입니다. 10/1 Google TOP 20 중 약 절반이 해외 퍼블리셔 게임입니다.</p>
+
+      <h3><span class="mono">09</span>데이터 한계</h3>
+      <ul>
+        <li>실시간 순위는 그 순간의 순위입니다. 스냅샷마다 수집 시각이 다르고(9/17만 오전으로 표기), 하루 안에서도 순위가 바뀝니다.</li>
+        <li>순위는 매출 금액이나 이용자 수가 아닙니다. 1위와 2위의 차이가 얼마나 큰지는 이 데이터로 알 수 없습니다.</li>
+        <li>수기 정리본이라 같은 게임의 다른 표기(Gardenscapes와 꿈의 정원 등)를 합쳤고, 9/3 스냅샷의 빈 퍼블리셔 칸은 이후 스냅샷 값으로 채웠습니다. 6종은 끝까지 퍼블리셔를 알 수 없었습니다.</li>
+        <li>장르와 출시일은 순위 데이터에 없어 웹 검색으로 보충했습니다.</li>
+        <li>"리니지라이크·4X 제외"는 데이터가 아니라 장르에 대한 판단입니다. 메이플 키우기도 매출 5위권이라 과금 요소는 있고, 실제 과금 강도는 이 데이터로 확인할 수 없습니다.</li>
+      </ul>
+
+      <h4>다음에 이어 간다면</h4>
+      <ul>
+        <li>순위를 매일 같은 시각에 수집합니다. 2주 간격 3번으로는 신작의 하락 속도를 잴 수 없습니다.</li>
+        <li>9/3 자료의 비어 있는 장르 칸을 채워 장르별 점유율 변화를 봅니다.</li>
+        <li>모바일인덱스 MAU를 함께 모아 "매출 ÷ 이용자"로 과금 강도를 추정합니다.</li>
+      </ul>
+
+      <p class="note-small">참고: 네이트 뉴스(제우스 출시, SOL 양대마켓 1위), 인벤(이클립스 출시, 후더덕 서바이벌 출시), Korea IT Times(SOL 출시), ludinote(명조 3.7 업데이트), 명조 공식 X</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">포트폴리오 처음으로</a>
+    <a href="#top">맨 위로</a>
+  </div>
+</footer>
+
+</body>
+</html>
